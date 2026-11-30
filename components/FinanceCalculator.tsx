@@ -68,8 +68,16 @@ export default function FinanceCalculator() {
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
           <InputField id="vehiclePrice" label="Prix du véhicule" value={values.vehiclePrice} onChange={(value) => updateValue("vehiclePrice", value)} prefix="$" inputMode="decimal" />
           <DurationField value={values.term} onChange={(value) => updateValue("term", value)} />
+          <div className="min-w-0">
+            <label htmlFor="insurance" className="block text-[13px] font-semibold text-[#102a56]">{insuranceLabel}</label>
+            <output id="insurance" aria-live="polite" className="mt-2 flex min-h-12 items-center border border-slate-200 bg-slate-50 px-4 text-base font-semibold text-[#102a56]">
+              {values.vehiclePrice.trim() && values.term ? currency.format(result.insurance) : "—"}
+            </output>
+          </div>
           <InputField id="downPayment" label="Apport initial (Down Payment)" value={values.downPayment} onChange={(value) => updateValue("downPayment", value)} prefix="$" inputMode="decimal" help="Apport recommandé : 30 % du prix du véhicule." />
-          <InputField id="interestRate" label="Taux d’intérêt annuel" value={values.interestRate} onChange={(value) => updateValue("interestRate", value)} suffix="%" inputMode="decimal" compact />
+          <div>
+            <InputField id="interestRate" label="Taux d’intérêt annuel" value={values.interestRate} onChange={(value) => updateValue("interestRate", value)} suffix="%" inputMode="decimal" compact />
+          </div>
         </div>
 
         <div className="mt-7 bg-slate-50 p-4 text-xs leading-5 text-slate-500">
@@ -91,7 +99,6 @@ export default function FinanceCalculator() {
           <div className="overflow-hidden border border-white/10 px-5 py-1">
             <SummaryRow label="Montant financé" value={displayCurrency(result.amountFinanced)} />
             <SummaryRow label="Mensualité financée" value={displayCurrency(result.loanPayment)} />
-            <SummaryRow label={insuranceLabel} value={values.vehiclePrice.trim() && values.term ? currency.format(result.insurance) : "—"} />
           </div>
           <a href="/contact" className="group mt-5 flex w-full items-center justify-center gap-2 bg-[#54b834] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#469f2d] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#102a56]">
             Parler à un conseiller
@@ -125,7 +132,7 @@ function InputField({
   compact?: boolean;
 }) {
   return (
-    <label htmlFor={id} className="block min-w-0">
+    <label htmlFor={id} className="relative block min-w-0">
       <span className="block text-[13px] font-semibold text-[#102a56]">
         {label}
       </span>
@@ -136,7 +143,7 @@ function InputField({
         </span>
         {suffix && <span className="flex h-12 w-10 shrink-0 items-center justify-center border border-slate-200 bg-slate-100 text-sm font-semibold text-slate-500">{suffix}</span>}
       </span>
-      {help && <span className="mt-1 block text-xs text-slate-500">{help}</span>}
+      {help && <span className="mt-1 block text-xs text-slate-500 sm:absolute sm:top-full sm:left-0">{help}</span>}
     </label>
   );
 }
