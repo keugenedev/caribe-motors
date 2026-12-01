@@ -23,7 +23,9 @@ interface Brand {
 
 const vehicleHref = (brand: Brand, vehicle: Vehicle) => {
   const colorQuery = vehicle.color ? `?color=${vehicle.color}` : "";
-  return brand.id === "chery"
+  return brand.id === "gac"
+  ? `/vehicules/gac/${vehicle.name.toLowerCase().replace(/\s+/g, "-")}`
+  : brand.id === "chery"
   ? `/vehicules/chery/${vehicle.name.toLowerCase().replace(/\s+/g, "-")}`
   : brand.id === "jetour"
     ? `/vehicules/jetour/${vehicle.name.toLowerCase().replace(/\s+/g, "-")}${colorQuery}`
@@ -141,7 +143,15 @@ const BRANDS: Brand[] = [
       { name: "Camion plateau", image: "/images/faw/camion-plateau.png" },
     ],
   },
-  { id: "gac", name: "GAC", image: "/images/brands/GAC.png" },
+  {
+    id: "gac", name: "GAC", image: "/images/brands/gac.png",
+    vehicles: [
+      { name: "GS3", image: "/images/gac/models/gs3.png" },
+      { name: "GS4 MAX", image: "/images/gac/models/gs4-max.png" },
+      { name: "GS8", image: "/images/gac/models/gs8.png" },
+      { name: "S7", image: "/images/gac/models/s7.png" },
+    ],
+  },
 ];
 
 const GWM_BRAND_IDS = ["gwm", "tank", "haval"];

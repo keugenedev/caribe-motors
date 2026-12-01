@@ -1,12 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import DealerHome from "@/components/DealerHome";
 
 export default function HomeLaunch() {
-  const [launchStage, setLaunchStage] = useState<"fronx" | "across" | "complete">("across");
+  const [launchStage, setLaunchStage] = useState<"gac" | "gac-images" | "fronx" | "across" | "complete">("gac");
+  useEffect(() => {
+    if (launchStage !== "gac-images") return;
+    const timer = window.setTimeout(() => setLaunchStage("across"), 4000);
+    return () => window.clearTimeout(timer);
+  }, [launchStage]);
+  const finishGac = () => setLaunchStage("gac-images");
   const finishFronx = () => setLaunchStage("complete");
   const finishAcross = () => setLaunchStage("fronx");
 
@@ -14,7 +20,58 @@ export default function HomeLaunch() {
     <div className="flex flex-col">
       {/* 1. Emplacement Hero : Vidéo Suzuki Fronx au départ, qui bascule automatiquement vers le Hero Mosaïque une fois terminée */}
       <AnimatePresence mode="wait">
-        {launchStage === "fronx" ? (
+        {launchStage === "gac" ? (
+          <motion.section
+            key="gac-video-hero"
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.55, ease: "easeInOut" }}
+            aria-label="GAC GS4 MAX"
+            className="relative isolate h-[calc(100svh-76px)] overflow-hidden bg-[#071631] lg:h-[calc(100svh-120px)]"
+          >
+            <video autoPlay muted playsInline preload="auto" onEnded={finishGac} onError={finishGac} className="absolute inset-0 h-full w-full object-cover">
+              <source src="/videos/gac-gs4-max.mp4" type="video/mp4" />
+            </video>
+            <div aria-hidden="true" className="absolute inset-0 bg-black/25" />
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="relative flex h-full flex-col items-center justify-center px-5 text-center text-white"
+            >
+              <div className="relative h-32 w-full max-w-[56rem] drop-shadow-[0_3px_12px_rgba(0,0,0,0.5)] sm:h-48">
+                <Image src="/images/gac/gs4-max-logo.png" alt="GS4 MAX" fill priority sizes="(max-width: 640px) 90vw, 896px" className="object-contain" />
+              </div>
+              <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em] drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] sm:text-sm sm:tracking-[0.25em]">
+                Disponible chez Caribe Motors
+              </p>
+            </motion.div>
+          </motion.section>
+        ) : launchStage === "gac-images" ? (
+          <motion.section
+            key="gac-image-hero"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.55, ease: "easeInOut" }}
+            aria-label="Découvrez GAC"
+            className="relative isolate h-[calc(100svh-76px)] overflow-hidden bg-[#071631] lg:h-[calc(100svh-120px)]"
+          >
+            <Image src="/images/gac/gamme.png" alt="La gamme GAC" fill sizes="100vw" className="object-cover object-top" />
+            <motion.div
+              initial={{ opacity: 0, y: -14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="absolute left-1/2 top-[7%] flex w-[min(85%,32rem)] -translate-x-1/2 flex-col items-center"
+            >
+              <div className="relative h-24 w-full sm:h-36">
+                <Image src="/images/brands/gac.png" alt="GAC" fill sizes="(max-width: 640px) 85vw, 512px" className="object-contain brightness-0 invert" />
+              </div>
+              <div className="relative mt-2 h-12 w-48 sm:mt-3 sm:h-16 sm:w-64">
+                <Image src="/images/caribe-logo.png" alt="Caribe Motors" fill sizes="(max-width: 640px) 192px, 256px" className="object-contain brightness-0 invert" />
+              </div>
+            </motion.div>
+          </motion.section>
+        ) : launchStage === "fronx" ? (
           <motion.section
             key="fronx-video-hero"
             initial={{ opacity: 1 }}
