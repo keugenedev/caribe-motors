@@ -64,7 +64,7 @@ export default function HomeLaunch() {
               className="absolute left-1/2 top-[7%] flex w-[min(85%,32rem)] -translate-x-1/2 flex-col items-center"
             >
               <div className="relative h-24 w-full sm:h-36">
-                <Image src="/images/brands/gac.png" alt="GAC" fill sizes="(max-width: 640px) 85vw, 512px" className="object-contain brightness-0 invert" />
+                <Image src="/images/brands/GAC.png" alt="GAC" fill sizes="(max-width: 640px) 85vw, 512px" className="object-contain brightness-0 invert" />
               </div>
               <div className="relative mt-2 h-12 w-48 sm:mt-3 sm:h-16 sm:w-64">
                 <Image src="/images/caribe-logo.png" alt="Caribe Motors" fill sizes="(max-width: 640px) 192px, 256px" className="object-contain brightness-0 invert" />

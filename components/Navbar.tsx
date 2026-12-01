@@ -144,7 +144,7 @@ const BRANDS: Brand[] = [
     ],
   },
   {
-    id: "gac", name: "GAC", image: "/images/brands/gac.png",
+    id: "gac", name: "GAC", image: "/images/brands/GAC.png",
     vehicles: [
       { name: "GS3", image: "/images/gac/models/gs3.png" },
       { name: "GS4 MAX", image: "/images/gac/models/gs4-max.png" },

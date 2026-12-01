@@ -31,7 +31,7 @@ export default async function GacModelPage({ params }: { params: Promise<{ model
     <Navbar />
     <main>
       <Suspense fallback={null}>
-        <VehicleDetailHero brand="GAC" name={car.name} category="GAC chez Caribe Motors" logo="/images/brands/gac.png" vehicle={car.image} description={`Découvrez le GAC ${car.name} chez Caribe Motors.`} brandFirst />
+        <VehicleDetailHero brand="GAC" name={car.name} category="GAC chez Caribe Motors" logo="/images/brands/GAC.png" vehicle={car.image} description={`Découvrez le GAC ${car.name} chez Caribe Motors.`} brandFirst />
       </Suspense>
       <section className="bg-[#f8fafc] px-5 py-16 sm:px-8 sm:py-24 lg:px-10">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 lg:flex-row lg:items-end">
