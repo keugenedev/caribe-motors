@@ -47,8 +47,11 @@ export default function FinanceCalculator() {
     setValues((current) => ({ ...current, [field]: value }));
   };
 
-  const isEstimateComplete = Object.values(values).every((value) => value.trim() !== "");
-  const displayCurrency = (value: number) => isEstimateComplete ? currency.format(value) : "—";
+  // The down payment and interest rate are optional inputs: an empty value is
+  // already treated as 0 by `toNumber`, so the estimate can update as soon as
+  // the vehicle price and term are selected.
+  const hasEstimateInputs = values.vehiclePrice.trim() !== "" && values.term.trim() !== "";
+  const displayCurrency = (value: number) => hasEstimateInputs ? currency.format(value) : "—";
   const insuranceLabel = values.term ? `Assurance sur ${values.term} mois` : "Assurance";
 
   return (
@@ -91,7 +94,7 @@ export default function FinanceCalculator() {
           <div className="mt-3 border border-white/15 px-5 py-3.5">
             <p className="text-sm font-medium text-blue-100">Votre paiement mensuel</p>
             <p className="mt-1 break-words text-3xl font-bold tracking-tight sm:text-4xl">{displayCurrency(result.monthlyPayment)}</p>
-            <p className="mt-1.5 text-xs text-blue-100">{isEstimateComplete ? "Montant à payer chaque mois, assurance comprise" : "Remplissez les champs pour calculer"}</p>
+            <p className="mt-1.5 text-xs text-blue-100">{hasEstimateInputs ? "Montant à payer chaque mois, assurance comprise" : "Indiquez le prix et la durée pour calculer"}</p>
           </div>
         </div>
 
@@ -154,7 +157,7 @@ function DurationField({ value, onChange }: { value: string; onChange: (value: s
       <span className="block text-[13px] font-semibold text-[#102a56]">Durée</span>
       <select id="term" value={value} onChange={(event) => onChange(event.target.value)} className="mt-2 h-12 w-full border border-slate-200 bg-slate-50 px-4 text-base font-semibold text-[#102a56] outline-none transition focus:border-[#1643aa] focus:bg-white focus:ring-4 focus:ring-[#1643aa]/10">
         <option value="">Choisir une durée</option>
-        {[12, 24, 46, 60].map((months) => <option key={months} value={months}>{months} mois</option>)}
+        {[12, 24, 48, 60].map((months) => <option key={months} value={months}>{months} mois</option>)}
       </select>
     </label>
   );
