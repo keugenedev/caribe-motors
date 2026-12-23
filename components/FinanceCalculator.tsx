@@ -4,12 +4,18 @@ import { useMemo, useState } from "react";
 import { Calculator, ChevronRight } from "lucide-react";
 
 type Field = "vehiclePrice" | "downPayment" | "term" | "interestRate";
-const currency = new Intl.NumberFormat("fr-HT", {
-  style: "currency",
-  currency: "USD",
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
+
+// Amounts use a point as the decimal separator (e.g. "15 000.49 $US"); the
+// thousands are grouped with a non-breaking space so no comma ever appears.
+function moneyParts(value: number) {
+  const [whole, cents] = value.toFixed(2).split(".");
+  return { whole: whole.replace(/\B(?=(\d{3})+(?!\d))/g, " "), cents };
+}
+
+function formatMoney(value: number) {
+  const { whole, cents } = moneyParts(value);
+  return `${whole}.${cents} $US`;
+}
 
 function toNumber(value: string) {
   const parsed = Number(value.replace(/,/g, ""));
@@ -23,12 +29,13 @@ export default function FinanceCalculator() {
     term: "",
     interestRate: "",
   });
+  const [withInsurance, setWithInsurance] = useState(true);
   const result = useMemo(() => {
     const vehiclePrice = toNumber(values.vehiclePrice);
     const downPayment = Math.min(toNumber(values.downPayment), vehiclePrice);
     const term = Math.max(1, Math.round(toNumber(values.term)));
     const interestRate = toNumber(values.interestRate);
-    const insurance = (term / 12) * (vehiclePrice * 0.04 * 1.15) + 55;
+    const insurance = withInsurance ? (term / 12) * (vehiclePrice * 0.04 * 1.15) + 55 : 0;
     const amountFinanced = Math.max(vehiclePrice - downPayment, 0) + insurance;
     const monthlyRate = interestRate / 100 / 12;
     const loanPayment = monthlyRate === 0
@@ -41,7 +48,7 @@ export default function FinanceCalculator() {
       insurance,
       monthlyPayment: loanPayment,
     };
-  }, [values]);
+  }, [values, withInsurance]);
 
   const updateValue = (field: Field, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
@@ -51,7 +58,8 @@ export default function FinanceCalculator() {
   // already treated as 0 by `toNumber`, so the estimate can update as soon as
   // the vehicle price and term are selected.
   const hasEstimateInputs = values.vehiclePrice.trim() !== "" && values.term.trim() !== "";
-  const displayCurrency = (value: number) => hasEstimateInputs ? currency.format(value) : "—";
+  const displayCurrency = (value: number) => hasEstimateInputs ? formatMoney(value) : "—";
+  const monthlyParts = moneyParts(result.monthlyPayment);
   const insuranceLabel = values.term ? `Assurance sur ${values.term} mois` : "Assurance";
 
   return (
@@ -73,9 +81,24 @@ export default function FinanceCalculator() {
           <DurationField value={values.term} onChange={(value) => updateValue("term", value)} />
           <div className="min-w-0">
             <label htmlFor="insurance" className="block text-[13px] font-semibold text-[#102a56]">{insuranceLabel}</label>
-            <output id="insurance" aria-live="polite" className="mt-2 flex min-h-12 items-center border border-slate-200 bg-slate-50 px-4 text-base font-semibold text-[#102a56]">
-              {values.vehiclePrice.trim() && values.term ? currency.format(result.insurance) : "—"}
-            </output>
+            <div className="mt-2 flex">
+              <output id="insurance" aria-live="polite" className="flex min-h-12 min-w-0 flex-1 items-center border border-r-0 border-slate-200 bg-slate-50 px-4 text-base font-semibold text-[#102a56]">
+                {!withInsurance ? "Sans assurance" : values.vehiclePrice.trim() && values.term ? formatMoney(result.insurance) : "—"}
+              </output>
+              <div role="group" aria-label="Assurance" className="flex shrink-0">
+                {[true, false].map((option) => (
+                  <button
+                    key={String(option)}
+                    type="button"
+                    aria-pressed={withInsurance === option}
+                    onClick={() => setWithInsurance(option)}
+                    className={`h-12 border px-3 text-sm font-semibold transition focus:outline-none focus:ring-4 focus:ring-[#1643aa]/10 ${option ? "" : "border-l-0"} ${withInsurance === option ? "border-[#1643aa] bg-[#1643aa] text-white" : "border-slate-200 bg-white text-slate-500 hover:bg-slate-100"}`}
+                  >
+                    {option ? "Avec" : "Sans"}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
           <InputField id="downPayment" label="Apport initial (Down Payment)" value={values.downPayment} onChange={(value) => updateValue("downPayment", value)} prefix="$" inputMode="decimal" help="Apport recommandé : 30 % du prix du véhicule." />
           <div>
@@ -93,8 +116,16 @@ export default function FinanceCalculator() {
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#a9e797]">Estimation personnalisée</p>
           <div className="mt-3 border border-white/15 px-5 py-3.5">
             <p className="text-sm font-medium text-blue-100">Votre paiement mensuel</p>
-            <p className="mt-1 break-words text-3xl font-bold tracking-tight sm:text-4xl">{displayCurrency(result.monthlyPayment)}</p>
-            <p className="mt-1.5 text-xs text-blue-100">{hasEstimateInputs ? "Montant à payer chaque mois, assurance comprise" : "Indiquez le prix et la durée pour calculer"}</p>
+            <p className="mt-1 break-words text-3xl font-bold tracking-tight sm:text-4xl">
+              {hasEstimateInputs ? (
+                <>
+                  {monthlyParts.whole}
+                  <span className="text-lg font-semibold sm:text-xl">.{monthlyParts.cents}</span>
+                  <span className="ml-1.5 text-lg font-semibold sm:text-xl">$US</span>
+                </>
+              ) : "—"}
+            </p>
+            <p className="mt-1.5 text-xs text-blue-100">{hasEstimateInputs ? (withInsurance ? "Montant à payer chaque mois, assurance comprise" : "Montant à payer chaque mois, sans assurance") : "Indiquez le prix et la durée pour calculer"}</p>
           </div>
         </div>
 
