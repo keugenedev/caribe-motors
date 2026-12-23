@@ -82,8 +82,8 @@ export default function FinanceCalculator() {
           <div className="min-w-0">
             <label htmlFor="insurance" className="block text-[13px] font-semibold text-[#102a56]">{insuranceLabel}</label>
             <div className="mt-2 flex">
-              <output id="insurance" aria-live="polite" className="flex min-h-12 min-w-0 flex-1 items-center border border-r-0 border-slate-200 bg-slate-50 px-4 text-base font-semibold text-[#102a56]">
-                {!withInsurance ? "Sans assurance" : values.vehiclePrice.trim() && values.term ? formatMoney(result.insurance) : "—"}
+              <output id="insurance" aria-live="polite" className={`flex h-12 min-w-0 flex-1 items-center overflow-hidden whitespace-nowrap border border-r-0 border-slate-200 bg-slate-50 px-3 font-semibold ${withInsurance ? "text-base text-[#102a56]" : "text-sm text-slate-500"}`}>
+                {!withInsurance ? <span className="truncate">Sans assurance</span> : values.vehiclePrice.trim() && values.term ? formatMoney(result.insurance) : "—"}
               </output>
               <div role="group" aria-label="Assurance" className="flex shrink-0">
                 {[true, false].map((option) => (
@@ -92,7 +92,7 @@ export default function FinanceCalculator() {
                     type="button"
                     aria-pressed={withInsurance === option}
                     onClick={() => setWithInsurance(option)}
-                    className={`h-12 border px-3 text-sm font-semibold transition focus:outline-none focus:ring-4 focus:ring-[#1643aa]/10 ${option ? "" : "border-l-0"} ${withInsurance === option ? "border-[#1643aa] bg-[#1643aa] text-white" : "border-slate-200 bg-white text-slate-500 hover:bg-slate-100"}`}
+                    className={`h-12 whitespace-nowrap border px-3 text-[13px] font-semibold transition focus:outline-none focus:ring-4 focus:ring-[#1643aa]/10 ${option ? "" : "border-l-0"} ${withInsurance === option ? "border-[#1643aa] bg-[#1643aa] text-white" : "border-slate-200 bg-white text-slate-500 hover:bg-slate-100"}`}
                   >
                     {option ? "Avec" : "Sans"}
                   </button>
