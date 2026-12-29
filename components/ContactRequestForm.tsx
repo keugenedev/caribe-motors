@@ -31,7 +31,9 @@ export default function ContactRequestForm() {
       `Message : ${formData.get("message")}`,
     ].join("\n");
 
-    window.location.assign(`https://api.whatsapp.com/send/?phone=50946299878&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`);
+    const subject = `Demande de devis - ${formData.get("service")}`;
+    window.location.href = `mailto:info@caribe-motors.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    setTimeout(() => setIsSubmitting(false), 1500);
   }
 
   return (
@@ -66,7 +68,7 @@ export default function ContactRequestForm() {
       <div className="sm:col-span-2">
         <button type="submit" disabled={isSubmitting} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1643aa] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-900/15 transition hover:bg-[#102a56] disabled:cursor-wait disabled:opacity-70">
           <Send className="h-4 w-4" aria-hidden="true" />
-          {isSubmitting ? "Ouverture de WhatsApp..." : "Envoyer via WhatsApp"}
+          {isSubmitting ? "Ouverture de votre messagerie..." : "Envoyer la demande"}
         </button>
       </div>
     </form>

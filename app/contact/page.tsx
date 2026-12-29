@@ -5,7 +5,6 @@ import {
   Mail,
   MapPin,
   MapPinned,
-  MessageCircle,
   Phone,
   Send,
 } from "lucide-react";
@@ -48,7 +47,7 @@ export default function ContactPage() {
         </section>
 
         <section className="px-4 py-12 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-4 md:grid-cols-3">
+          <div className="mx-auto grid max-w-7xl gap-4 md:grid-cols-2">
             <Reveal delay={0} className="h-full"><a href="tel:+50929403001" className="block h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-[#54b834]/50 hover:shadow-md">
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#54b834]/12 text-[#278218]"><Phone className="h-6 w-6" aria-hidden="true" /></span>
               <h2 className="mt-5 text-base font-bold text-[#102a56]"><WordReveal text="Appelez-nous" stagger={0.16} duration={0.56} /></h2>
@@ -59,11 +58,6 @@ export default function ContactPage() {
               <h2 className="mt-5 text-base font-bold text-[#102a56]"><WordReveal text="Écrivez-nous" stagger={0.16} duration={0.56} /></h2>
               <p className="mt-2 text-sm text-slate-500"><WordReveal text="info@caribe-motors.com" delay={0.4} stagger={0.08} duration={0.45} /></p>
             </a></Reveal>
-            <Reveal delay={0.28} className="h-full"><a href="https://wa.me/50929403001" target="_blank" rel="noreferrer" className="block h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-[#54b834]/50 hover:shadow-md">
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#54b834]/12 text-[#278218]"><MessageCircle className="h-6 w-6" aria-hidden="true" /></span>
-              <h2 className="mt-5 text-base font-bold text-[#102a56]"><WordReveal text="WhatsApp" stagger={0.16} duration={0.56} /></h2>
-              <p className="mt-2 text-sm text-slate-500"><WordReveal text="Discutez directement avec notre équipe." delay={0.4} stagger={0.08} duration={0.45} /></p>
-            </a></Reveal>
           </div>
         </section>
 
@@ -73,7 +67,7 @@ export default function ContactPage() {
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#1643aa] shadow-sm"><ClipboardList className="h-6 w-6" aria-hidden="true" /></span>
               <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-[#278218]"><WordReveal text="Demande de service" stagger={0.16} /></p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#102a56]"><WordReveal text="Demander un devis" delay={0.5} stagger={0.2} duration={0.68} /></h2>
-              <p className="mt-4 max-w-md text-sm leading-6 text-slate-600"><WordReveal text="Indiquez le service dont vous avez besoin. Votre demande sera préparée dans WhatsApp pour être envoyée directement à notre équipe." delay={1.2} stagger={0.065} duration={0.45} /></p>
+              <p className="mt-4 max-w-md text-sm leading-6 text-slate-600"><WordReveal text="Indiquez le service dont vous avez besoin. Votre demande sera envoyée par e-mail à notre équipe à info@caribe-motors.com." delay={1.2} stagger={0.065} duration={0.45} /></p>
             </div>
             <ContactRequestForm />
           </Reveal>

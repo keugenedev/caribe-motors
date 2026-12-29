@@ -28,13 +28,14 @@ export default function TestDriveModal({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    sendTestDriveEmail();
     setSubmitted(true);
   };
 
-  const handleWhatsAppDirect = () => {
-    const message = `Bonjour Caribe Motors, je souhaite réserver un essai routier pour le *${carModel}* (Couleur: ${carColor}).\nNom: ${name || "Client"}\nTéléphone: ${phone || "Non précisé"}\nShowroom: ${showroom}\nDate: ${date || "Dès que possible"}`;
-    const url = `https://wa.me/50929403001?text=${encodeURIComponent(message)}`;
-    window.open(url, "_blank");
+  const sendTestDriveEmail = () => {
+    const message = `Bonjour Caribe Motors, je souhaite réserver un essai routier pour le ${carModel} (Couleur: ${carColor}).\nNom: ${name || "Client"}\nTéléphone: ${phone || "Non précisé"}\nShowroom: ${showroom}\nDate: ${date || "Dès que possible"}`;
+    const subject = `Demande d'essai routier - ${carModel}`;
+    window.location.href = `mailto:info@caribe-motors.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
   };
 
   return (
@@ -107,7 +108,7 @@ export default function TestDriveModal({
 
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">
-                  Numéro de Téléphone / WhatsApp *
+                  Numéro de Téléphone *
                 </label>
                 <input
                   type="tel"
@@ -155,16 +156,6 @@ export default function TestDriveModal({
                   Confirmer la demande d&apos;essai
                 </button>
 
-                <button
-                  type="button"
-                  onClick={handleWhatsAppDirect}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 py-2.5 text-xs font-bold text-emerald-400 hover:bg-emerald-500/20 transition cursor-pointer"
-                >
-                  <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
-                    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c4.55 0 8.24 3.7 8.24 8.24 0 2.2-.86 4.28-2.42 5.84a8.18 8.18 0 0 1-5.82 2.41c-1.44 0-2.85-.38-4.09-1.11l-.29-.17-3.04.8 1.11-2.96-.19-.31c-.81-1.31-1.24-2.83-1.24-4.5 0-4.54 3.7-8.24 8.24-8.24z" />
-                  </svg>
-                  Contacter un conseiller via WhatsApp
-                </button>
               </div>
             </form>
           </div>
@@ -181,10 +172,10 @@ export default function TestDriveModal({
             </p>
             <div className="pt-4 flex gap-3">
               <button
-                onClick={handleWhatsAppDirect}
+                onClick={sendTestDriveEmail}
                 className="flex-1 rounded-xl bg-emerald-600 py-2.5 text-xs font-bold text-white hover:bg-emerald-500 transition"
               >
-                Ouvrir WhatsApp
+                Renvoyer l&apos;e-mail
               </button>
               <button
                 onClick={() => {
